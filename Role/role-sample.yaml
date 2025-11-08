@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-reader-role
+  namespace: testing
+rules:
+- apiGroups: [""]  # grupo de apis [ ""--> core, "apps", "batch", "storage.k8s.io", "networking.k8s.io"]
+  resources: ["pods"] # resources por grupo: depende del grupo de api [pods, deployments, jobs, configmaps, etc] 
+  resourcesNames: ["nginx-pod"] # opcional: porque nos referimos al recurso en concreto 
+  verbs: ["get", "list", "watch"] # verbos: get, list, watch, create, update, patch, delete, deletecollection, bind,escalate
+- apiGroups: ["apps"]
+  resources: ["deployments", "replicasets"]
+  resourcesNames: [""]
+  verbs: ["get", "list", "watch"]
+- apiGroups: [""]
+  resources: ["services", "nodes"]
+  resourcesNames: [""]
+  verbs: ["get", "list", "watch"]

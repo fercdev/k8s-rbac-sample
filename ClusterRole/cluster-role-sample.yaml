@@ -1,0 +1,11 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cluster-readonly
+rules:
+- apiGroups: [""]  # los mismo que un role
+  resources: ["pods", "services", "nodes", "configmaps"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: [""]
+  resources: ["deployments"]   # nodes, namespaces, persistentVolumes,storageClass
+  verbs: ["get", "list", "watch"]
