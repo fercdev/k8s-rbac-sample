@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cluster-pod
+  namespace: default
+spec:
+  serviceAccountName: cluster-viewer
+  containers:
+  - name: kubectl-container
+    image: bitnami/kubectl:latest
+    command: ["sleep", "3600"]
+
+
+# en caso no tenga una imagen de kubectl puedo usar un wget, curl 
+
+# dentro del pod del cluster
+
+# teniendo en cuenta que TOKEN=$(cat /var/run/secrets/kubernetes.io/serviceaccount/token)
+# teniendo en cuenta que APISERVER=https://kubernetes.default.svc
+
+# wget --no-check-certificate --header="Authorization: Bearer $TOKEN" $APISERVER/api/v1/namespaces/default/pods
